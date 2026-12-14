@@ -100,3 +100,87 @@ sin exclusión mutua **todas** las peticiones se cuelan, no solo dos.
 El coste es de unos 0,1 s por ejecución, aceptable a cambio de una prueba determinista.
 Tras la verificación se restauró el código original (SHA-1 `b5e8f748…` comprobado) y las
 30 pruebas unitarias pasan con `-race`.
+
+---
+
+# Mutación de interfaz (E2E) — vista móvil
+
+## M6: se elimina el CSS de móvil
+
+**Error introducido:** se borra el bloque `@media (max-width: 600px)` de `static/estilos.css`,
+que es la corrección de la vista móvil hecha en la Actividad 1 (turno 11).
+**Prueba responsable:** E06 (vista móvil a 390 px).
+
+### Primera versión de E06: no detectaba el fallo
+
+E06 comprobaba que los enlaces del menú fueran visibles y estuvieran dentro de la pantalla
+y que ninguna página fuera más ancha que la pantalla. **Con el CSS de móvil eliminado
+seguía en verde.**
+
+Medición de la página a 390 px sin el bloque `@media`:
+
+| Página | Ancho de la página | Tabla: contenido / visible | Botón de acción (borde derecho) | Altura de los enlaces del menú |
+|--------|--------------------|----------------------------|---------------------------------|-------------------------------|
+| `/` | 390 px ✅ | **403** / 292 px | "Reservar" en **x = 440** | **64 px** (2 líneas) |
+| `/reservas` | 390 px ✅ | **607** / 292 px | "Cancelar" en **x = 644** | **64 px** (2 líneas) |
+
+**Causa:** la tabla está dentro de un contenedor con desplazamiento horizontal propio, así
+que **la página no crece**: el contenido sobrante se desplaza dentro de la tarjeta y los
+botones quedan fuera de la vista. Los enlaces del menú se parten en dos líneas, pero no se
+salen de la pantalla. E06 medía justo las dos cosas que no cambian con este fallo.
+
+### Segunda versión de E06
+
+Comprueba lo que de verdad se rompe en móvil:
+
+1. Cada enlace del menú ocupa **una sola línea** (se cuentan los rectángulos del texto).
+2. Ninguna tabla necesita **desplazamiento interno** (`scrollWidth ≤ clientWidth` de su contenedor).
+3. Los 5 botones **Reservar** y el botón **Cancelar** quedan **dentro del ancho de la pantalla**.
+4. Ninguna página es más ancha que la pantalla (la comprobación original se mantiene).
+
+Durante la mejora aparecieron dos problemas en la propia prueba:
+
+- **Se detenía en el primer fallo** (el menú) y no demostraba que las comprobaciones de
+  tabla y botones funcionaran → las mediciones pasan a `expect.soft`, que anota cada
+  fallo y continúa.
+- **Los botones fuera de pantalla no se detectaban** porque la prueba llamaba a
+  `scrollIntoViewIfNeeded()` antes de medir: el navegador desplazaba la tabla hasta dejar
+  el botón visible, **ocultando el fallo que se buscaba**. Se eliminó; solo se mide la
+  posición horizontal.
+
+E06 además crea su propia reserva (lunes 2027-03-08) para no depender de otras pruebas.
+
+### Verificación
+
+| Escenario | Resultado de E06 |
+|-----------|------------------|
+| CSS original | ✅ pasa (suite completa 7/7 en 3 ejecuciones seguidas) |
+| Sin el bloque `@media` (M6) | ❌ falla con **10 errores** |
+
+Errores detectados con M6:
+
+```
+el enlace "Nueva reserva" ocupa una sola línea         Expected: 1      Received: 2
+el enlace "Reservas del día" ocupa una sola línea      Expected: 1      Received: 2
+la tabla de / cabe sin desplazarse                     Expected: <= 292 Received: 403
+la tabla de /reservas?fecha=2027-03-08 cabe sin desp.  Expected: <= 292 Received: 607
+el botón Reservar nº 1..5 termina dentro de la pantalla Expected: <= 390 Received: 440  (×5)
+el botón Cancelar termina dentro de la pantalla        Expected: <= 390 Received: 643.6
+```
+
+Tras la verificación se restauró el CSS original (SHA-1 `3bb4ed90…` comprobado).
+
+## Resumen de todas las mutaciones
+
+| ID | Mutación | Primera versión de la prueba | Versión final |
+|----|----------|------------------------------|---------------|
+| M1 | Límite de cierre excluido | ✅ U13 | ✅ U13 |
+| M2 | Contiguas como solapadas | ✅ U21, U22 | ✅ U21, U22 |
+| M3 | Canceladas bloquean el hueco | ✅ U24 | ✅ U24 |
+| M4 | Sin mutex | ⚠️ U29 detecta 3–11 % | ✅ U29 detecta 100 % |
+| M5 | Fecha pasada solo por día | ✅ U27 | ✅ U27 |
+| M6 | Sin CSS de móvil | ❌ E06 no detecta | ✅ E06 detecta 10 fallos |
+
+**6/6 mutaciones detectadas en la versión final.** Dos de las seis pruebas generadas en
+primera instancia (U29 y E06) **pasaban en verde sin proteger realmente** el requisito;
+solo el test de mutación lo puso de manifiesto.
