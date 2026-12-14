@@ -73,3 +73,42 @@ Ejemplo: `go run . -addr :8081 -db /tmp/prueba.db`
 | POST   | `/reservas`                | Crear reserva |
 | GET    | `/reservas?fecha=AAAA-MM-DD` | Reservas del día |
 | POST   | `/reservas/{id}/cancelar`  | Cancelar reserva |
+
+## Pruebas
+
+El plan de pruebas (alcance, priorización por riesgo y casos) está en [`docs/plan-pruebas.md`](docs/plan-pruebas.md).
+
+| Nivel | Qué cubre | Herramienta |
+|-------|-----------|-------------|
+| Unitarias | Reglas de negocio (`internal/service`) | `testing` de Go |
+| Integración | Base de datos SQLite y rutas HTTP (`internal/db`, `internal/repository`, `internal/handlers`) | `testing` + `net/http/httptest` |
+| Interfaz (E2E) | Flujos completos en el navegador | [Playwright](https://playwright.dev) (Node.js) |
+
+### Requisitos
+
+- Go 1.22 o superior (pruebas unitarias y de integración; no necesitan nada más).
+- Node.js 18 o superior y `make` (solo para las pruebas E2E).
+
+### Instalación (solo la primera vez, para E2E)
+
+```bash
+make e2e-install     # instala @playwright/test y el navegador Chromium
+```
+
+Las dependencias están fijadas en `go.mod`/`go.sum` (Go) y `e2e/package.json`/`e2e/package-lock.json` (Node).
+
+### Ejecución
+
+```bash
+make test-unit         # unitarias
+make test-integration  # integración
+make test              # unitarias + integración
+make cover             # cobertura en consola (con detector de carreras -race)
+make cover-html        # informe de cobertura en coverage.html
+make e2e               # interfaz con Playwright (arranca la app sola en el puerto 8099)
+make e2e-report        # abre el informe HTML de Playwright
+make test-all          # todo
+make clean             # borra artefactos de pruebas
+```
+
+Las pruebas E2E arrancan la aplicación con una base de datos nueva en `e2e/.tmp/`, así que no tocan `reservas.db`.

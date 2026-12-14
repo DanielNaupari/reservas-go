@@ -1,0 +1,12 @@
+{
+  "name": "reservas-go-e2e",
+  "private": true,
+  "description": "Pruebas de interfaz (E2E) de Reservas Peluquería con Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
