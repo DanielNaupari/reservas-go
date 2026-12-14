@@ -318,13 +318,130 @@ select:focus {
 /* ---------- Móvil ---------- */
 
 @media (max-width: 600px) {
+  .cabecera-interior {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .marca {
+    font-size: 1.35rem;
+  }
+
+  .menu {
+    width: 100%;
+    gap: 0;
+    margin-left: -0.6rem;
+  }
+
+  .menu a {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  main {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .tarjeta {
+    padding: 1rem;
+  }
+
   .campo-fila {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
-  th,
+  /* Filtro: la fecha ocupa toda la fila y los botones se reparten debajo */
+  .filtro-dia .campo {
+    flex: 1 1 100%;
+  }
+
+  .filtro-dia input {
+    width: 100%;
+  }
+
+  .filtro-dia .boton {
+    flex: 1 1 0;
+    text-align: center;
+  }
+
+  /* Tablas como tarjetas apiladas: cada fila es un bloque y cada celda
+     muestra su etiqueta (atributo data-label) a la izquierda. */
+  table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  table,
+  tbody,
+  tr,
   td {
-    padding: 0.6rem 0.5rem;
+    display: block;
+    width: 100%;
+  }
+
+  tbody tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  tbody tr:first-child {
+    padding-top: 0;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.3rem 0;
+    border-bottom: none;
+    text-align: right;
+  }
+
+  td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texto-suave);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  td.accion {
+    justify-content: flex-end;
+    padding-top: 0.5rem;
+  }
+
+  td.accion:empty,
+  td.accion:not(:has(*)) {
+    display: none;
+  }
+
+  td.accion .boton {
+    width: 100%;
+    text-align: center;
+  }
+
+  tr.cancelada td::before {
+    text-decoration: none;
+    display: inline-block;
   }
 }

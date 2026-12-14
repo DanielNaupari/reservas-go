@@ -10,10 +10,10 @@
       <tbody>
         {{range .Servicios}}
         <tr>
-          <td>{{.Nombre}}</td>
-          <td class="numero">{{.DuracionMin}} min</td>
-          <td class="numero">{{precio .Precio}}</td>
-          <td><a class="boton boton-secundario" href="/reservas/nueva?servicio={{.ID}}">Reservar</a></td>
+          <td data-label="Servicio">{{.Nombre}}</td>
+          <td class="numero" data-label="Duración">{{.DuracionMin}} min</td>
+          <td class="numero" data-label="Precio">{{precio .Precio}}</td>
+          <td class="accion"><a class="boton boton-secundario" href="/reservas/nueva?servicio={{.ID}}">Reservar</a></td>
         </tr>
         {{end}}
       </tbody>

@@ -25,12 +25,12 @@
         {{$fecha := .Fecha}}
         {{range .Reservas}}
         <tr class="{{.Estado}}">
-          <td class="numero">{{hora .Inicio}} – {{hora .Fin}}</td>
-          <td>{{.Servicio.Nombre}}</td>
-          <td>{{.ClienteNombre}}</td>
-          <td class="numero">{{.ClienteTelefono}}</td>
-          <td class="estado"><span class="etiqueta etiqueta-{{.Estado}}">{{.Estado}}</span></td>
-          <td>
+          <td class="numero" data-label="Hora">{{hora .Inicio}} – {{hora .Fin}}</td>
+          <td data-label="Servicio">{{.Servicio.Nombre}}</td>
+          <td data-label="Cliente">{{.ClienteNombre}}</td>
+          <td class="numero" data-label="Teléfono">{{.ClienteTelefono}}</td>
+          <td class="estado" data-label="Estado"><span class="etiqueta etiqueta-{{.Estado}}">{{.Estado}}</span></td>
+          <td class="accion">
             {{if eq .Estado "activa"}}
             <form method="post" action="/reservas/{{.ID}}/cancelar">
               <input type="hidden" name="fecha" value="{{$fecha}}">
