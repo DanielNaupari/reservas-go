@@ -1,0 +1,330 @@
+/* Corte & Estilo — hoja de estilos */
+
+:root {
+  --fondo: #f3f4f6;
+  --superficie: #ffffff;
+  --texto: #1c1f24;
+  --texto-suave: #5a616c;
+  --borde: #dde1e6;
+  --acento: #9b1d5a;
+  --acento-oscuro: #741443;
+  --exito-fondo: #e8f3ea;
+  --exito-texto: #22592f;
+  --error-fondo: #fbeaea;
+  --error-texto: #8a2323;
+  --acento-claro: #f4b6d2;
+  --acento-tenue: #fbe9f1;
+  --neutro-tenue: #eceef1;
+  --radio: 10px;
+  --sombra: 0 1px 2px rgba(28, 31, 36, 0.06), 0 4px 16px rgba(28, 31, 36, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  background: var(--texto);
+  color: #fff;
+}
+
+.cabecera-interior {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marca {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+}
+
+.marca a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.marca span {
+  color: var(--acento-claro);
+}
+
+.menu {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.menu a {
+  color: #d9dde3;
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  transition: background-color 150ms ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* ---------- Contenido ---------- */
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  font-size: 1.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+}
+
+/* ---------- Tablas ---------- */
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: middle;
+}
+
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td.numero {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+tr.cancelada td {
+  color: var(--texto-suave);
+  text-decoration: line-through;
+}
+
+tr.cancelada td:last-child,
+tr.cancelada td.estado {
+  text-decoration: none;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.etiqueta-activa {
+  background: var(--exito-fondo);
+  color: var(--exito-texto);
+}
+
+.etiqueta-cancelada {
+  background: var(--neutro-tenue);
+  color: var(--texto-suave);
+}
+
+/* ---------- Botones ---------- */
+
+.boton {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--acento);
+  background: var(--acento);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  background: var(--acento-oscuro);
+  border-color: var(--acento-oscuro);
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--acento);
+}
+
+.boton-secundario:hover,
+.boton-secundario:focus-visible {
+  background: var(--acento-tenue);
+  color: var(--acento-oscuro);
+}
+
+.boton-peligro {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.875rem;
+  background: transparent;
+  border-color: var(--error-texto);
+  color: var(--error-texto);
+}
+
+.boton-peligro:hover,
+.boton-peligro:focus-visible {
+  background: var(--error-fondo);
+  border-color: var(--error-texto);
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento-claro);
+  outline-offset: 2px;
+}
+
+/* ---------- Formularios ---------- */
+
+.formulario {
+  max-width: 520px;
+}
+
+.campo {
+  margin-bottom: 1.1rem;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.campo-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+input,
+select {
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--acento);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(155, 29, 90, 0.18);
+}
+
+.filtro-dia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.filtro-dia .campo {
+  margin: 0;
+}
+
+.filtro-dia input {
+  width: auto;
+}
+
+/* ---------- Avisos ---------- */
+
+.aviso {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+}
+
+.aviso-ok {
+  background: var(--exito-fondo);
+  color: var(--exito-texto);
+}
+
+.aviso-error {
+  background: var(--error-fondo);
+  color: var(--error-texto);
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  padding: 0 1.5rem 2rem;
+}
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 600px) {
+  .campo-fila {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.5rem;
+  }
+}

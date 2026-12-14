@@ -1,0 +1,18 @@
+# Base de datos local (se crea al ejecutar la app)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Binarios
+/reservas-go
+/reservas-peluqueria
+*.exe
+
+# Sistema / editores
+.DS_Store
+.idea/
+.vscode/
+
+# Cachés de herramientas
+.impeccable/

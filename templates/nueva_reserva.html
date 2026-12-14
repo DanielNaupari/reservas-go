@@ -1,0 +1,43 @@
+{{define "contenido"}}
+<h2>Nueva reserva</h2>
+
+<div class="tarjeta formulario">
+  {{if .Error}}
+  <p class="aviso aviso-error" role="alert">{{.Error}}</p>
+  {{end}}
+
+  <form method="post" action="/reservas">
+    <div class="campo">
+      <label for="servicio">Servicio</label>
+      <select id="servicio" name="servicio" required>
+        <option value="">— Elige un servicio —</option>
+        {{$elegido := .ServicioID}}
+        {{range .Servicios}}
+        <option value="{{.ID}}" {{if eq .ID $elegido}}selected{{end}}>
+          {{.Nombre}} ({{.DuracionMin}} min · {{precio .Precio}})
+        </option>
+        {{end}}
+      </select>
+    </div>
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" value="{{.Nombre}}" required autocomplete="name">
+    </div>
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" name="telefono" type="tel" value="{{.Telefono}}" required autocomplete="tel">
+    </div>
+    <div class="campo-fila">
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" value="{{.Fecha}}" min="{{.Hoy}}" required>
+      </div>
+      <div class="campo">
+        <label for="hora">Hora</label>
+        <input id="hora" name="hora" type="time" value="{{.Hora}}" min="09:00" max="18:00" step="900" required>
+      </div>
+    </div>
+    <button class="boton" type="submit">Reservar</button>
+  </form>
+</div>
+{{end}}

@@ -1,0 +1,26 @@
+{{define "contenido"}}
+<h2>Nuestros servicios</h2>
+<div class="tarjeta">
+  {{if .Servicios}}
+  <div class="tabla-contenedor">
+    <table>
+      <thead>
+        <tr><th>Servicio</th><th>Duración</th><th>Precio</th><th><span class="texto-suave">Acción</span></th></tr>
+      </thead>
+      <tbody>
+        {{range .Servicios}}
+        <tr>
+          <td>{{.Nombre}}</td>
+          <td class="numero">{{.DuracionMin}} min</td>
+          <td class="numero">{{precio .Precio}}</td>
+          <td><a class="boton boton-secundario" href="/reservas/nueva?servicio={{.ID}}">Reservar</a></td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+  <p class="texto-suave">No hay servicios disponibles.</p>
+  {{end}}
+</div>
+{{end}}

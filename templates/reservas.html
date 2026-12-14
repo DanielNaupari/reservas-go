@@ -1,0 +1,50 @@
+{{define "contenido"}}
+<h2>Reservas del {{fecha .Dia}}</h2>
+
+{{if .Aviso}}
+<p class="aviso aviso-ok" role="status">{{.Aviso}}</p>
+{{end}}
+
+<form class="filtro-dia" method="get" action="/reservas">
+  <div class="campo">
+    <label for="fecha">Día</label>
+    <input id="fecha" name="fecha" type="date" value="{{.Fecha}}">
+  </div>
+  <button class="boton boton-secundario" type="submit">Ver</button>
+  <a class="boton" href="/reservas/nueva">Nueva reserva</a>
+</form>
+
+<div class="tarjeta">
+  {{if .Reservas}}
+  <div class="tabla-contenedor">
+    <table>
+      <thead>
+        <tr><th>Hora</th><th>Servicio</th><th>Cliente</th><th>Teléfono</th><th>Estado</th><th><span class="texto-suave">Acción</span></th></tr>
+      </thead>
+      <tbody>
+        {{$fecha := .Fecha}}
+        {{range .Reservas}}
+        <tr class="{{.Estado}}">
+          <td class="numero">{{hora .Inicio}} – {{hora .Fin}}</td>
+          <td>{{.Servicio.Nombre}}</td>
+          <td>{{.ClienteNombre}}</td>
+          <td class="numero">{{.ClienteTelefono}}</td>
+          <td class="estado"><span class="etiqueta etiqueta-{{.Estado}}">{{.Estado}}</span></td>
+          <td>
+            {{if eq .Estado "activa"}}
+            <form method="post" action="/reservas/{{.ID}}/cancelar">
+              <input type="hidden" name="fecha" value="{{$fecha}}">
+              <button class="boton boton-peligro" type="submit">Cancelar</button>
+            </form>
+            {{end}}
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+  <p class="texto-suave">No hay reservas para este día.</p>
+  {{end}}
+</div>
+{{end}}

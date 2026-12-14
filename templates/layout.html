@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corte &amp; Estilo · Reservas</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera-interior">
+      <h1 class="marca"><a href="/">Corte <span>&amp;</span> Estilo</a></h1>
+      <nav class="menu" aria-label="Principal">
+        <a href="/">Servicios</a>
+        <a href="/reservas/nueva">Nueva reserva</a>
+        <a href="/reservas">Reservas del día</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    {{template "contenido" .}}
+  </main>
+  <footer class="pie">
+    <p>Horario: lunes a sábado de 9:00 a 18:00</p>
+  </footer>
+</body>
+</html>
